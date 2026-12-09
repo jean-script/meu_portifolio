@@ -1,22 +1,17 @@
 
 
-.main {
-    height: 100vh;
-    margin-left: 270px;
-}
+.main { min-height:100vh; margin-left:270px; }
 
 .PortfolioContainer {
     width: 100%;
-    max-width: 1266px;
-    height: 240px;
-    background-color: aliceblue;
-    padding: 10px 34px 0 34px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    min-height:280px;
+    background:radial-gradient(ellipse at 78% 20%, #dcefe3 0, transparent 38%), #f2f7f3;
+    padding:50px clamp(24px, 6vw, 76px);
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
 } 
+.eyebrow { color:#31734e; font-size:11px; font-weight:700; letter-spacing:.16em; margin-bottom:16px; }
+.PortfolioContainer h1 { max-width:750px; color:#173e2b; font-size:clamp(30px, 4vw, 48px); line-height:1.12; letter-spacing:-.04em; }
+.PortfolioContainer p { max-width:650px; color:#65746a; line-height:1.75; font-size:14px; margin-top:16px; }
 
 
 @media screen and (max-width:908px) {

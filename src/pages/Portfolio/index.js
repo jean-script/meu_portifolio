@@ -8,15 +8,17 @@ import Footer from '../../components/Footer';
 export default function Portifolio(){
 
     const { data } = useContext(ProjetosContext);
+    const projetosDestaque = data.filter((projeto) => projeto.destaque);
     return(
         <main className={styles.main}>
             <section className={styles.PortfolioContainer}>
-                <h2>Portfólio</h2>
-                <p>Bem-vindo ao meu portfólio on-line.</p>
+                <span className={styles.eyebrow}>PROJETOS PESSOAIS</span>
+                <h1>Aplicações e interfaces que desenvolvi</h1>
+                <p>Uma seleção de projetos independentes em Web e Flutter, com interfaces, integrações e experiências para diferentes plataformas.</p>
             </section>
 
             <div>
-                <Projetos projetos={data} />
+                <Projetos projetos={projetosDestaque} />
             </div>
 
             <Footer/>

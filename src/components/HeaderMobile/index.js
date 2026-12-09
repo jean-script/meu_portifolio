@@ -3,20 +3,22 @@ import { IoMdMenu } from 'react-icons/io';
 import { FaGithubAlt, FaLinkedin, FaUserAlt, FaTabletAlt } from 'react-icons/fa'
 import MyPhoto from '../../asserts/myphoto.jpg'
 import styles from './styles.module.css';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function HeaderMobile(){
     const [openMenu, setOpenMenu] = useState(false)
+    const location = useLocation();
+    const current = location.pathname === '/' ? '/' : '/portfolio';
 
     let tamanhoIcon = 35;
 
     function handleMenu(){
-        setOpenMenu(!openMenu);
+        setOpenMenu((isOpen) => !isOpen);
     }
 
     return(
         <header className={openMenu ? styles.headerActive : styles.header}>
-            <button onClick={handleMenu}>
+            <button onClick={handleMenu} aria-label={openMenu ? 'Fechar menu' : 'Abrir menu'} aria-expanded={openMenu}>
                 <IoMdMenu size={35} color='#fff'/>
             </button>
             <div className={styles.headerContent}>
@@ -32,21 +34,21 @@ export default function HeaderMobile(){
                         />
                     </div>
                     <div className={styles.headerIcons}>
-                        <a href='https://github.com/jean-script' target='_blank' rel="noreferrer">
+                        <a href='https://github.com/jean-script' aria-label="GitHub de Jean Carlos" target='_blank' rel="noreferrer">
                             <FaGithubAlt size={tamanhoIcon} color='#54B689' />
                         </a>
-                        <a href='https://www.linkedin.com/in/jean-carlos-aires/' target='_blank' rel="noreferrer">
+                        <a href='https://www.linkedin.com/in/jean-carlos-aires/' aria-label="LinkedIn de Jean Carlos" target='_blank' rel="noreferrer">
                             <FaLinkedin size={tamanhoIcon} color='#54B689' />
                         </a>
                     </div>
 
                     <nav className={styles.nav}>
-                        <Link to='/' className={styles.active}>
-                            <FaUserAlt size={16} color='#1b4934' />
+                        <Link to='/' onClick={() => setOpenMenu(false)} className={current === '/' ? styles.active : undefined}>
+                            <FaUserAlt size={16} color={current === '/' ? '#1b4934' : '#fff'} />
                             <span>Sobre mim</span>
                         </Link>
-                        <Link to='/portfolio'>
-                            <FaTabletAlt size={16} color='#fff' />
+                        <Link to='/portfolio' onClick={() => setOpenMenu(false)} className={current !== '/' ? styles.active : undefined}>
+                            <FaTabletAlt size={16} color={current !== '/' ? '#1b4934' : '#fff'} />
                             <span>Portfólio</span>
                         </Link>
                     </nav>

@@ -1,35 +1,20 @@
-/*---------------------------------------------*/
-
-/*O que faço*/
-
-.Oquefaco {
-    height: 100vh;
-    padding: 60px 34px 0 34px;
-    background-color: #fff;
-}
-
-.facoCabecalho {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.barraCor {
-    width: 5px;
-    height: 50px;
-    background-color: var(--primary-normal);
-    border-top-left-radius:5px;
-    border-bottom-left-radius:5px;
-}
-
-.Oquefaco p {
-    line-height: 150%;
-    color: var(--paragraph-normal);
-    margin-top: 14px;
-}
-
-@media screen and (max-width:768px) {
-    .Oquefaco {
-        height: auto;
-    }
-}
+.Oquefaco { padding:68px clamp(24px, 5vw, 72px) 56px; background:#fff; }
+.sectionIntro,.capabilities,.skillsIntro,.Oquefaco>div:last-child { width:100%; max-width:1180px; margin-left:auto; margin-right:auto; }
+.sectionIntro { max-width:760px; margin-bottom:28px; }
+.kicker { color:#428d65; font-size:10px; font-weight:700; letter-spacing:.16em; }
+.sectionIntro h2 { margin-top:10px; color:#193e2d; font-size:clamp(26px, 3.4vw, 36px); line-height:1.2; letter-spacing:-.035em; }
+.sectionIntro p { max-width:690px; margin-top:12px; color:#69776d; font-size:14px; line-height:1.8; }
+.capabilities { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.capabilities article { padding:20px; border:1px solid #e6eee8; border-radius:14px; background:#fbfdfb; }
+.capabilities article>span { color:#65a17b; font-size:10px; font-weight:700; letter-spacing:.12em; }
+.capabilities h3 { margin-top:13px; color:#294c36; font-size:15px; }
+.capabilities p { margin-top:8px; color:#78867c; font-size:12px; line-height:1.7; }
+.skillsIntro { margin-top:35px; display:flex; align-items:baseline; justify-content:space-between; gap:15px; }
+.skillsIntro h3 { color:#294c36; font-size:15px; }
+.skillsIntro span { color:#8a978d; font-size:11px; }
+.learning { width:100%; max-width:1180px; margin:30px auto 0; padding:22px; display:flex; align-items:center; justify-content:space-between; gap:25px; border:1px solid #e5ede7; border-radius:14px; background:#f8fbf8; }
+.learning h3 { margin-top:8px; color:#294c36; font-size:15px; }
+.learning p { max-width:420px; margin-top:6px; color:#78867c; font-size:11px; line-height:1.6; }
+.learning ul { max-width:440px; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; list-style:none; }
+.learning li { padding:7px 10px; border:1px solid #e2ebe4; border-radius:999px; background:#fff; color:#4d6c58; font-size:10px; }
+@media(max-width:700px) { .Oquefaco { padding:48px 22px 38px; } .capabilities { grid-template-columns:1fr; } .skillsIntro { align-items:flex-start; flex-direction:column; gap:6px; } .learning { align-items:flex-start; flex-direction:column; } .learning ul { justify-content:flex-start; } }

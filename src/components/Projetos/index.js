@@ -1,7 +1,5 @@
 import ProjetosTemplate from '../ProjetoTemplate';
 import styles from './styles.module.css';
-import { HiArrowCircleRight } from 'react-icons/hi';
-import { Link } from 'react-router-dom';
 
 const Projetos = ({projetos}) =>{
 
@@ -10,7 +8,7 @@ const Projetos = ({projetos}) =>{
 
             <div className={styles.ProjetoCabecalho}>
                 <div className={styles.barraCor}></div>
-                <h2>Projetos em destaque</h2>
+                <h2>Projetos pessoais em destaque</h2>
             </div>
 
             <ul className={styles.projetos}>  
@@ -23,9 +21,9 @@ const Projetos = ({projetos}) =>{
                             image={pro.image}
                             id={pro.id}
                             git={pro.git}
-                            link={pro.link}
                             tecnologias={pro.tecnologias}
                             descricao={pro.descricao}
+                            link={pro.link}
                         />
                     </li>
                 )

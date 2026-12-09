@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { FaGithubAlt, FaLinkedin, FaUserAlt, FaTabletAlt } from 'react-icons/fa'
 import MyPhoto from '../../asserts/myphoto.jpg'
 import styles from './header.module.css';
@@ -8,21 +7,7 @@ import { Link, useLocation } from 'react-router-dom';
 export default function Header() {
 
     const local = useLocation();
-
-    const [current, setCurrent] = useState('/');
-
-    useEffect(() => {
-        function changepathRoute() {
-            console.log(local.pathname);
-            if (local.pathname === '/') {
-                setCurrent(local.pathname);
-            } else if (local.pathname === '/portfolio') {
-                setCurrent(local.pathname);
-            }
-        }
-
-        changepathRoute();
-    }, [local.pathname]);
+    const current = local.pathname === '/' ? '/' : '/portfolio';
     let tamanhoIcon = 35;
 
     return (
@@ -36,17 +21,14 @@ export default function Header() {
                             Jean Carlos
                         </Link>
                     </h2>
-                    <img
-                        src={MyPhoto}
-                        alt='Minha foto de perfil'
-                    />
-                    <p>Olá, meu nome é Jean Carlos e sou desenvolvedor full stack. Bem vindo ao meu site pessoal!</p>
+                    <img src={MyPhoto} alt='Retrato de Jean Carlos Aires' />
+                    <p>Desenvolvedor front-end para Web, Mobile e Desktop.</p>
 
                     <div className={styles.headerIcons}>
-                        <a href='https://github.com/jean-script' target='_blank' rel="noreferrer">
+                        <a href='https://github.com/jean-script' aria-label="GitHub de Jean Carlos" target='_blank' rel="noreferrer">
                             <FaGithubAlt size={tamanhoIcon} color='#54B689' />
                         </a>
-                        <a href='https://www.linkedin.com/in/jean-carlos-aires/' target='_blank' rel="noreferrer">
+                        <a href='https://www.linkedin.com/in/jean-carlos-aires/' aria-label="LinkedIn de Jean Carlos" target='_blank' rel="noreferrer">
                             <FaLinkedin size={tamanhoIcon} color='#54B689' />
                         </a>
                     </div>

@@ -7,15 +7,13 @@ export const ProjetosContext = createContext();
 function ProjetosProvider({ children }){
     
     
-    let sobreTexto = 'Sou um desenvolvedor front-end e back-end para aplicações web complexas e escaláveis. Escrevo sobre desenvolvimento de software em meu blog . Quer saber como posso ajudar seu projeto? Confira meu portfólio de projetos e currículo online.'
-
-    let userInfo ={
+    const userInfo ={
         nome:'Jean Carlos Aires',
-        cargo: 'Desenvolvedor Full Stack',
+        cargo: 'Desenvolvedor Front-end | Web, Mobile e Desktop',
         empresa: 'Visual Mix',
-        faculdade: 'Analise e desenvolvimento de sistemas',
-        universidade: 'Uninove',
-        sobre: sobreTexto
+        faculdade: 'Análise e Desenvolvimento de Sistemas',
+        universidade: 'UNINOVE',
+        periodoFormacao: '2021–2023',
     }
 
     return(

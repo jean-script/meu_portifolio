@@ -1,78 +1,170 @@
-
 .template {
-    display: flex;
-    width: 100%;
-    max-width: 800px;
-    position: relative;
-    transition: all 0.3s;
-    
-}
-
-.template:hover .viewProject{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #2626267e;
-    transition: all 0.3s;
-}
-
-.viewProject {
-    width: 100%;
     height: 100%;
-    position: absolute;
-    display: none;    
-    transition: all 0.3s;
+    min-height: 220px;
+    display: grid;
+    grid-template-columns: minmax(145px, 36%) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
-.viewProject a {
-    width: 200px;
-    padding: 10px;
-    background-color: #323232;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 5px;
-    gap: 10px;
-    color: var(--write-normal);
+.template:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 42px #173e2b1a;
 }
 
-
+.templateImg {
+    min-height: 220px;
+    height: 100%;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: relative;
+    overflow: hidden;
+    background: #eaf3ed;
+}
 
 .templateImg img {
-    max-width:250px;
-    height: 190px;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+}
+
+.template:hover .templateImg img {
+    transform: scale(1.035);
+}
+
+.projectNumber {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #fffE;
+    color: #24543c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .11em;
 }
 
 .templateContext {
-    padding: 10px;
-    max-width: 300px;
+    min-width: 0;
+    padding: 17px 18px 6px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .templateContext h2 {
     font-size: 18px;
-    color: var(--title-noraml);
-    text-decoration: underline rgba(95, 95, 95, 0.907);
+    line-height: 1.35;
+    color: #173e2b;
+}
+
+.detailsLink {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf5ef;
+    color: #24543c;
+    font-size: 18px;
+    flex-shrink: 0;
 }
 
 .templateContext p {
-    font-size: 12px;
-    line-height: 150%;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #647168;
 }
 
-@media screen and (max-width:908px) {
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tags li {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #f1f5f2;
+    color: #42624f;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.viewProject {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 18px 16px;
+}
+
+.viewProject a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #24543c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background .2s ease;
+}
+
+.viewProject a:hover {
+    background: #173e2b;
+}
+
+.viewProject .codeLink {
+    background: transparent;
+    border: 1px solid #dce6df;
+    color: #24543c;
+}
+
+.viewProject .codeLink:hover {
+    background: #f1f5f2;
+}
+
+@media (max-width:600px) {
     .template {
+        display: flex;
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
     }
 
+    .templateImg {
+        height: 155px;
+        min-height: 155px;
+    }
+
+    .templateContext {
+        padding: 16px 16px 6px;
+    }
+
+    .viewProject {
+        padding: 8px 16px 16px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .template,
     .templateImg img {
-        width: 100%;
-        max-width: 400px;
+        transition: none;
     }
-
 }
